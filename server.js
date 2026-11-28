@@ -87,7 +87,7 @@ app.get("/", (req, res) => {
       </style>
     </head>
     <body>
-      <h1>🧠 Samtronics Multi-Device Control</h1>
+      <h1>Price display</h1>
       <form action="/message" method="POST">
         <input type="text" name="id" placeholder="Device ID (e.g. device1)" required><br>
         <input type="text" name="message" placeholder="Message (e.g. 0741842196 100)" required><br>
