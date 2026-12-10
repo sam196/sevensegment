@@ -8,7 +8,7 @@ const app = express();
 const PORT = 5000;
 
 app.use(cors());
-app.use(express.text());
+app.use(express.text());\napp.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Folder for each device’s message file
@@ -93,6 +93,18 @@ app.get("/", (req, res) => {
         <input type="text" name="message" placeholder="Message (e.g. 0741842196 100)" required><br>
         <button type="submit">Update Message</button>
       </form>
+      <form action="/brightness" method="POST" style="margin-top:18px;">
+        <h3>🔆 Display Brightness</h3>
+        <input type="text" name="id" placeholder="Device ID (e.g. device2)" required>
+        <input type="range" id="brightness" name="brightness" min="0" max="100" value="100" style="width:90%;">
+        <p><span id="brightnessValue">100</span>%</p>
+        <button type="submit">Save Brightness</button>
+      </form>
+      <script>
+        const slider = document.getElementById('brightness');
+        const valueLabel = document.getElementById('brightnessValue');
+        slider.addEventListener('input', () => valueLabel.textContent = slider.value);
+      </script>
       <h3>📋 Active Devices</h3>
       <ul>${list}</ul>
     </body>
